@@ -8,16 +8,15 @@ branding:
 runs:
   using: "composite"
   steps:
-    - name: "Setup pipx"
-      if: runner.os == 'Linux'
+    - name: "Setup uv"
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+    - name: "Install Conan"
       run: |
-          apt-get update
-          apt-get install -y pipx
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+        uv tool install conan
+        echo "$(uv tool dir --bin)" >> "$GITHUB_PATH"
       shell: bash
-    - name: "Setup Conan"
+    - name: "Configure Conan"
       run: |
-        pipx install conan
         conan config install "${GITHUB_ACTION_PATH}/settings_user.yml"
         conan profile detect
       shell: bash
