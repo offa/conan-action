@@ -2,7 +2,7 @@
 
 set -ex
 
-pipx install ninja
+uv tool install ninja
 
 mkdir "test/build"
 cd "test/build"
